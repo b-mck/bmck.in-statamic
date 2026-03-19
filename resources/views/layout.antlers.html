@@ -1,15 +1,34 @@
 <!doctype html>
 <html lang="{{ site:short_locale }}">
     <head>
-        <meta charset="utf-8">
+        <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ title ?? site:name }}</title>
-        {{ vite src="resources/js/site.js|resources/css/site.css" }}
+        <link rel="stylesheet" type="text/css" href="elements/normalize.css" />
+        <link rel="stylesheet" type="text/css" href="elements/style.css" />
+        <link href='http://fonts.googleapis.com/css?family=Lora:400,700' rel='stylesheet' type='text/css' />
+        {{ vite src="resources/css/style.css|resources/css/normalize.css" }}
     </head>
-    <body class="bg-zinc-100 dark:bg-zinc-900 font-sans leading-normal text-zinc-800 dark:text-zinc-400">
-        <div class="mx-auto px-2 lg:min-h-screen flex flex-col items-center justify-center">
-            {{ template_content }}
+    <body>
+        <div id="top-deco-backing"></div>
+        <div id="top-deco"></div>
+
+        <div id="navbar">
+        <ul class="navbar">
+            <li class="nav_focused">.:home</li>
+            <li><a href="resume/" class="internal">résumé</a></li>
+            <li><a href="http://soundcloud.com/littlechampion/">music</a></li>
+            <li><a href="http://brutalbeatings.bandcamp.com/">more music</a></li>
+        </ul>
         </div>
+
+        <div id="main-content">
+            {{template_content}}
+        </div>
+
+        <div id="bottom-deco-backing"></div>
+        <div id="bottom-deco"></div>
+
     </body>
 </html>
